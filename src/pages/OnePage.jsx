@@ -37,7 +37,7 @@ const OnePage = () => {
         }
       } catch (err) {
         console.error("Failed to fetch weather or background:", err);
-        setBackgroundImage('/assets/default.svg');
+        setBackgroundImage(`${import.meta.env.BASE_URL}assets/default.svg`);
       } finally {
         setLoading(false);
       }

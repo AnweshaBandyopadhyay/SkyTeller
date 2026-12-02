@@ -10,6 +10,7 @@ const Sun = () => {
 
   const formatLocalTime = (dateStr, timezone) => {
     const utcDate = new Date(dateStr);
+    if (isNaN(utcDate)) return "--:--";
     return new Intl.DateTimeFormat("en-GB", {
       hour: "2-digit",
       minute: "2-digit",
@@ -37,6 +38,7 @@ const Sun = () => {
           `https://api.sunrise-sunset.org/json?lat=${latitude}&lng=${longitude}&formatted=0`
         );
         const data = await res.json();
+        if (data.status !== "OK" || !data.results) return;
         const { sunrise, sunset } = data.results;
 
         setSunData({

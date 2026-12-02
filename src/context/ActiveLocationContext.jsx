@@ -28,8 +28,8 @@ export const ActiveLocationProvider = ({ children }) => {
     navigator.geolocation.getCurrentPosition(
       (position) => {
         setActiveLocation({
-          lat: position.coords.latitude,
-          lon: position.coords.longitude,
+          latitude: position.coords.latitude,
+          longitude: position.coords.longitude,
         });
         setLoading(false);
       },
